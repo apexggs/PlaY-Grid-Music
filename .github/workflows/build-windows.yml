@@ -1,0 +1,70 @@
+name: Build PlaY Grid (Windows setup.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.9"
+          channel: stable
+          cache: true
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Dart dependencies
+        run: flutter pub get
+
+      - name: Build QuickJS native library
+        run: |
+          cargo build --manifest-path native/quickjs_cipher/Cargo.toml --release
+          Copy-Item native/quickjs_cipher/target/release/quickjs_cipher.dll quickjs_cipher.dll -Force
+
+      - name: Generate secret module
+        run: dart tool/obfuscate_secrets.dart
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      - name: Bundle MSVC runtime + QuickJS
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $crt = Get-ChildItem (Join-Path $vs 'VC\Redist\MSVC') -Directory | Sort-Object Name -Descending |
+            ForEach-Object { Get-ChildItem (Join-Path $_.FullName 'x64') -Directory -Filter 'Microsoft.VC*.CRT' -ErrorAction SilentlyContinue } |
+            Where-Object { Test-Path (Join-Path $_.FullName 'vcruntime140_1.dll') } |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $crt) { throw 'MSVC runtime folder not found' }
+          $bundle = 'build/windows/x64/runner/Release'
+          Get-ChildItem $crt -File | Copy-Item -Destination $bundle -Force
+          Copy-Item quickjs_cipher.dll "$bundle/quickjs_cipher.dll" -Force
+
+      - name: Bundle ffmpeg (MP3 downloads)
+        shell: pwsh
+        run: |
+          choco install ffmpeg -y --no-progress
+          $ff = (Get-Command ffmpeg.exe).Source
+          Copy-Item $ff 'build/windows/x64/runner/Release/ffmpeg.exe' -Force
+
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc /DMyAppVersion=1.0.0 /DMyAppVersionNum=1.0.0.0 windows\installer.iss
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PlayGrid-Setup
+          path: build/windows/installer/PlayGrid-Setup-v1.0.0.exe
