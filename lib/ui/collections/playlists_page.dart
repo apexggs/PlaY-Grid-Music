@@ -905,7 +905,7 @@ class _LocalFolders extends StatelessWidget {
 Widget _pinnedHero(BuildContext context, WidgetRef ref, SavedPlaylist p) {
   final songs = [
     for (final t in p.tracks)
-      GeneratedTrack(name: t.name, artist: t.artist, artworkUrl: _coverOf(t),
+      GeneratedTrack(name: t.name, artist: t.artist, artworkUrl: _songCoverOf(t),
                           videoId: t.videoId,
                           durationSeconds: t.durationSeconds),
   ];
@@ -939,6 +939,6 @@ Widget _pinnedHero(BuildContext context, WidgetRef ref, SavedPlaylist p) {
 }
 
 /// Saved songs often have no picture link; YouTube has one for every id.
-String _coverOf(StoredTrack t) => t.artworkUrl.isNotEmpty || t.videoId.isEmpty
+String _songCoverOf(StoredTrack t) => t.artworkUrl.isNotEmpty || t.videoId.isEmpty
     ? t.artworkUrl
     : 'https://i.ytimg.com/vi/${t.videoId}/mqdefault.jpg';
