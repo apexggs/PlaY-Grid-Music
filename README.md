@@ -168,8 +168,4 @@ Found a bug? [Open an issue](https://github.com/apexggs/PlaY-Grid-Music/issues).
 
 <div align="center">
 
-**Made with 🎵 by Apex ggs**
-
-⭐ Star this repo if you like it
-
 </div>
