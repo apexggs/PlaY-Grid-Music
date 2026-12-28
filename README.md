@@ -1,39 +1,137 @@
-# KatMusic Desktop
+<div align="center">
 
-**KatMusic By Arct Developments**
+<img src="docs/readme/banner.svg" width="100%" alt="PlaYGrid Music: open source desktop music player by Apex ggs">
 
-The Windows, Linux and macOS build of KatMusic. It is a Flutter desktop player
-with YouTube Music streaming, Last.fm authentication/scrobbling,
-synced and word-by-word lyrics, downloads, local files, group Jam rooms,
-Spotify Canvas, tray controls and MPRIS/SMTC integration.
+<img src="https://readme-typing-svg.demolab.com?font=Figtree&weight=700&size=24&duration=2600&pause=900&color=22D3EE&center=true&vCenter=true&width=720&lines=YouTube+Music+streaming;Word-by-word+synced+lyrics;AutoMix%2C+crossfade+and+equalizer;Listen+together+with+friends" alt="Streaming, synced lyrics, AutoMix, equalizer and group listening">
 
-The lyric animation picker also includes ports of the MIT-licensed
-LyricalStudio and theaestheticslyrics styles; see `THIRD_PARTY_NOTICES.md`.
+[![Stars](https://img.shields.io/github/stars/OWNER/REPO?style=for-the-badge&color=facc15&labelColor=0a0a0a)](https://github.com/OWNER/REPO/stargazers)
+[![Forks](https://img.shields.io/github/forks/OWNER/REPO?style=for-the-badge&color=22d3ee&labelColor=0a0a0a)](https://github.com/OWNER/REPO/forks)
+[![Issues](https://img.shields.io/github/issues/OWNER/REPO?style=for-the-badge&color=f472b6&labelColor=0a0a0a)](https://github.com/OWNER/REPO/issues)
+[![License](https://img.shields.io/badge/license-GPL--3.0-a78bfa?style=for-the-badge&labelColor=0a0a0a)](LICENSE)
 
-## UI direction
+![Flutter](https://img.shields.io/badge/Flutter-3.47+-02569B?style=flat-square&logo=flutter&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
+![macOS](https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white)
 
-The desktop app uses a KatMusic-specific visual system rather than the neutral
-chrome of its foundation:
+**[✨ Features](#-features)** · **[⌨️ Shortcuts](#️-shortcuts)** · **[🛠️ Build](#️-build-from-source)** · **[🤝 Contribute](#-contributing)**
 
-- midnight-navy surfaces (`#060910` / `#0B111C` / `#111B2A`);
-- KatMusic blue (`#3D91FF`) for selection, progress and focus;
-- Figtree for the complete Kat type ramp;
-- shader-backed [Liquid Glass](https://github.com/sdegenaar/liquid_glass_widgets)
-  on the title bar, navigation rail, player dock and floating controls;
-- KatMusic logo, welcome lockup, navigation labels and home wordmark;
-- an opaque tonal fallback under Solid material, Reduce Transparency, or when
-  **Settings → Surface & motion → Liquid Glass chrome** is turned off.
+<img src="docs/readme/nowplaying.svg" width="100%" alt="Now playing with synced lyrics">
 
-Content cards and lists stay opaque by design; glass is reserved for the
-navigation and control layer above them.
+</div>
 
-## Requirements
+<img src="docs/readme/wave.svg" width="100%" alt="">
 
-- Flutter **3.47+** (Dart 3.13+) and the desktop toolchain for your OS.
-- Windows: Visual Studio 2022 with Desktop development with C++.
-- macOS: Xcode with command-line tools.
-- Linux: GTK 3, WebKitGTK 4.1, libmpv, libsecret, appindicator and keybinder
-  development packages. On Ubuntu 22.04:
+## 📊 Live stats
+
+<div align="center">
+<img src="docs/readme/stats.svg" width="100%" alt="Stars, forks, watchers and public repositories">
+</div>
+
+## ✨ Features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🎧 Listen
+
+- YouTube Music browsing, library sync and playback
+- Local files and folders
+- Downloads with tags and MP3 support
+- Podcasts
+- Queue, autoplay and radio
+
+</td>
+<td width="50%" valign="top">
+
+### 🎚️ Sound
+
+- AutoMix and crossfade
+- Equalizer and sound effects
+- Headphone correction profiles
+- Loudness normalization
+- Audio output and device selection
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🎤 Lyrics
+
+- Synced and word-by-word lyrics
+- Multiple providers, including LRCLIB, KuGou and Musixmatch
+- Translation
+- Many lyric animation styles
+
+</td>
+<td valign="top">
+
+### 🎨 Look
+
+- Black and white theme, AMOLED black
+- Liquid Glass chrome and dynamic artwork colours
+- Animated artwork and Canvas
+- Mini player and interface scaling
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 👥 Social
+
+- Jam rooms: listen together
+- Discord Rich Presence
+- Last.fm, ListenBrainz and Libre.fm scrobbling
+
+</td>
+<td valign="top">
+
+### 🗂️ Library
+
+- Import playlist links from YouTube, Spotify, Apple Music and Deezer
+- M3U and CSV export
+- Backup and restore
+- Listening statistics
+
+</td>
+</tr>
+</table>
+
+🌍 **15 languages**: English, Türkçe, 简体中文, Русский, Português (Brasil), Español, Bahasa Indonesia, हिन्दी, Deutsch, Français, Italiano, 日本語, 한국어, العربية, Tiếng Việt
+
+<img src="docs/readme/wave.svg" width="100%" alt="">
+
+## ⌨️ Shortcuts
+
+| Action | Key |
+|---|---|
+| Play / pause | <kbd>Space</kbd> |
+| Seek | <kbd>←</kbd> <kbd>→</kbd> |
+| Show lyrics | <kbd>Ctrl</kbd> + <kbd>L</kbd> |
+| Back / forward | <kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd> |
+| Global play / pause | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd> |
+| Global next / previous | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>N</kbd> / <kbd>B</kbd> |
+
+## 🛠️ Build from source
+
+You need Flutter 3.47+, Rust, and the desktop toolchain for your system (Visual Studio 2022 with C++ on Windows, Xcode on macOS).
+
+```bash
+git clone https://github.com/OWNER/REPO.git
+cd REPO_NAME
+flutter pub get
+cargo build --manifest-path native/quickjs_cipher/Cargo.toml --release
+dart tool/obfuscate_secrets.dart
+flutter run -d windows   # or linux / macos
+```
+
+On Windows, copy `native/quickjs_cipher/target/release/quickjs_cipher.dll` to the project root after the cargo step.
+
+<details>
+<summary><b>Linux packages (Ubuntu 22.04)</b></summary>
 
 ```bash
 sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev \
@@ -42,44 +140,36 @@ sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev \
   libjsoncpp-dev
 ```
 
-## Run
+</details>
 
-```bash
-flutter pub get
-dart tool/obfuscate_secrets.dart
-flutter run -d windows   # linux | macos
-```
+Optional settings are in `.env.example`. Do not put real secrets in it, because it ships inside the app.
 
-`dart tool/obfuscate_secrets.dart` reads an optional local `.env` (copy
-`.env.example`) and writes the gitignored `lib/core/env/secrets.g.dart`. All
-public providers work without a key.
+## 🤝 Contributing
 
-Last.fm is bring-your-own-key: sign in from the welcome screen and enter your
-own API key and shared secret. They stay on this device.
+This project is open source, and contributions are welcome.
 
-## Build
+1. Fork the repository.
+2. Create a branch for your change.
+3. Run `flutter test`.
+4. Open a pull request.
 
-```bash
-flutter build windows --release   # build/windows/x64/runner/Release
-flutter build linux --release     # build/linux/x64/release/bundle
-flutter build macos --release     # build/macos/Build/Products/Release
-```
+Found a bug? [Open an issue](https://github.com/OWNER/REPO/issues).
 
-Linux packages use `linux/packaging/nfpm.yaml`; the Windows installer source is
-`windows/installer.iss`. `.github/workflows/desktop.yml` builds all three on
-pushes to `main`, pull requests and `desktop-v*` tags. Desktop versions
-independently from Android, so a tagged desktop build publishes to its own
-`desktop-v<version>` GitHub release; `.github/workflows/release.yml` can publish
-desktop, Android or both from one dispatch.
+## 📜 License and credits
 
-## Architecture
+- Released under the [GNU GPL-3.0](LICENSE).
+- Based on **KatMusic** by **Arct Developments**.
+- Lyric animations adapted from [LyricalStudio](https://github.com/arijit-debug/LyricalStudio) and [theaestheticslyrics](https://github.com/darshanseenivasakumar/theaestheticslyrics) (MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-- `lib/features/player`: media_kit/libmpv playback, queue, crossfade and AutoMix.
-- `lib/features/innertube`: YouTube Music browsing, library sync and playback.
-- `lib/features/lyrics`: timed lyrics plus provider fallback.
-- `lib/features/jam`: synchronized listening rooms.
-- `lib/ui`: Fluent shell, Kat design tokens, Liquid Glass chrome.
-- `lib/core`: storage, networking, diagnostics and artwork cache.
+> [!NOTE]
+> PlaYGrid Music is not affiliated with or endorsed by YouTube, Spotify, Apple, Deezer, Last.fm or Discord. Follow the terms of the services you use.
 
-KatMusic Desktop is its own application: the identity, theme, navigation,
-artwork, packaging metadata and Liquid Glass surfaces are KatMusic-specific.
+<img src="docs/readme/wave.svg" width="100%" alt="">
+
+<div align="center">
+
+**Made with 🎵 by Apex ggs**
+
+⭐ Star this repo if you like it
+
+</div>
