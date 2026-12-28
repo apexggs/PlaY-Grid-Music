@@ -4,9 +4,9 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=Figtree&weight=700&size=24&duration=2600&pause=900&color=22D3EE&center=true&vCenter=true&width=720&lines=YouTube+Music+streaming;Word-by-word+synced+lyrics;AutoMix%2C+crossfade+and+equalizer;Listen+together+with+friends" alt="Streaming, synced lyrics, AutoMix, equalizer and group listening">
 
-[![Stars](https://img.shields.io/github/stars/OWNER/REPO?style=for-the-badge&color=facc15&labelColor=0a0a0a)](https://github.com/OWNER/REPO/stargazers)
-[![Forks](https://img.shields.io/github/forks/OWNER/REPO?style=for-the-badge&color=22d3ee&labelColor=0a0a0a)](https://github.com/OWNER/REPO/forks)
-[![Issues](https://img.shields.io/github/issues/OWNER/REPO?style=for-the-badge&color=f472b6&labelColor=0a0a0a)](https://github.com/OWNER/REPO/issues)
+[![Stars](https://img.shields.io/github/stars/apexggs/PlaY-Grid-Music?style=for-the-badge&color=facc15&labelColor=0a0a0a)](https://github.com/apexggs/PlaY-Grid-Music/stargazers)
+[![Forks](https://img.shields.io/github/forks/apexggs/PlaY-Grid-Music?style=for-the-badge&color=22d3ee&labelColor=0a0a0a)](https://github.com/apexggs/PlaY-Grid-Music/forks)
+[![Issues](https://img.shields.io/github/issues/apexggs/PlaY-Grid-Music?style=for-the-badge&color=f472b6&labelColor=0a0a0a)](https://github.com/apexggs/PlaY-Grid-Music/issues)
 [![License](https://img.shields.io/badge/license-GPL--3.0-a78bfa?style=for-the-badge&labelColor=0a0a0a)](LICENSE)
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.47+-02569B?style=flat-square&logo=flutter&logoColor=white)
@@ -120,8 +120,8 @@
 You need Flutter 3.47+, Rust, and the desktop toolchain for your system (Visual Studio 2022 with C++ on Windows, Xcode on macOS).
 
 ```bash
-git clone https://github.com/OWNER/REPO.git
-cd REPO_NAME
+git clone https://github.com/apexggs/PlaY-Grid-Music.git
+cd PlaY-Grid-Music
 flutter pub get
 cargo build --manifest-path native/quickjs_cipher/Cargo.toml --release
 dart tool/obfuscate_secrets.dart
@@ -153,7 +153,7 @@ This project is open source, and contributions are welcome.
 3. Run `flutter test`.
 4. Open a pull request.
 
-Found a bug? [Open an issue](https://github.com/OWNER/REPO/issues).
+Found a bug? [Open an issue](https://github.com/apexggs/PlaY-Grid-Music/issues).
 
 ## 📜 License and credits
 
